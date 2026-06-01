@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <title>EletroSync</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compara preços de eletrodomésticos, informática, smartphones e gaming nas melhores lojas de Portugal: Worten, Fnac, Rádio Popular e PC Diga.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/design-system.css">
+
+    <style>
+        /* Hero */
+        .es-hero {
+            background: linear-gradient(135deg, #fffaed 0%, #fff4d6 100%);
+            padding: 48px 0 32px;
+        }
+        .es-hero-title {
+            font-family: var(--es-font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--es-dark);
+            margin-bottom: 16px;
+        }
+        .es-hero-title mark {
+            background: linear-gradient(180deg, transparent 65%, var(--es-primary) 65%);
+            padding: 0 6px;
+            color: inherit;
+        }
+        .es-hero-sub { font-size: 1.125rem; color: var(--es-text-muted); max-width: 540px; margin-bottom: 24px; }
+        .es-hero-search {
+            max-width: 620px;
+            background: var(--es-white);
+            border-radius: var(--es-radius-full);
+            padding: 8px;
+            box-shadow: var(--es-shadow-lg);
+            display: flex;
+            align-items: center;
+        }
+        .es-hero-search input {
+            flex: 1; border: 0; background: transparent;
+            padding: 12px 20px; font-size: 1rem; outline: none;
+        }
+        .es-hero-stats {
+            display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap;
+        }
+        .es-hero-stat { display: flex; flex-direction: column; }
+        .es-hero-stat-value { font-family: var(--es-font-heading); font-size: 1.5rem; font-weight: 800; color: var(--es-dark); }
+        .es-hero-stat-label { font-size: 0.8125rem; color: var(--es-text-muted); }
+
+        /* Stores strip */
+        .es-stores-strip {
+            background: var(--es-white);
+            padding: 24px 0;
+            border-bottom: 1px solid var(--es-gray-200);
+        }
+        .es-stores-strip-grid {
+            display: grid;
+            grid-template-columns: auto repeat(4, 1fr);
+            gap: 24px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .es-stores-strip-title { font-size: 0.8125rem; font-weight: 700; color: var(--es-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .es-stores-strip-item {
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: var(--es-radius-md);
+            font-weight: 700;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 768px) {
+            .es-stores-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .es-stores-strip-title { grid-column: 1 / -1; text-align: center; }
+        }
+
+        /* Categoria cards */
+        .es-category-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 28px 16px;
+            background: var(--es-white);
+            border: 1px solid var(--es-gray-200);
+            border-radius: var(--es-radius-lg);
+            text-decoration: none;
+            color: var(--es-text);
+            transition: all var(--es-transition);
+            height: 100%;
+            text-align: center;
+        }
+        .es-category-card:hover {
+            border-color: var(--es-primary);
+            box-shadow: var(--es-shadow-md);
+            transform: translateY(-3px);
+            color: var(--es-dark);
+        }
+        .es-category-card-icon {
+            width: 64px; height: 64px;
+            border-radius: var(--es-radius-full);
+            background: var(--es-primary-light);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; color: #a07103;
+        }
+        .es-category-card h3 { font-size: 1rem; margin: 0; }
+
+        /* Feature */
+        .es-feature {
+            display: flex; gap: 16px; padding: 20px;
+            background: var(--es-white); border: 1px solid var(--es-gray-200);
+            border-radius: var(--es-radius-lg); height: 100%;
+        }
+        .es-feature-icon {
+            width: 48px; height: 48px; flex-shrink: 0;
+            background: var(--es-primary-light); color: #a07103;
+            border-radius: var(--es-radius-md);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .es-feature h4 { font-size: 1rem; margin: 0 0 4px; }
+        .es-feature p { font-size: 0.875rem; color: var(--es-text-muted); margin: 0; line-height: 1.5; }
+
+        /* CTA banner */
+        .es-cta-banner {
+            background: linear-gradient(135deg, var(--es-dark) 0%, #2d2d2d 100%);
+            color: var(--es-white);
+            padding: 48px;
+            border-radius: var(--es-radius-xl);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+            flex-wrap: wrap;
+        }
+        .es-cta-banner h2 { color: var(--es-white); margin: 0 0 8px; }
+        .es-cta-banner p { color: var(--es-gray-400); margin: 0; }
+    </style>
+</head>
+<body>
+
+<div id="es-header-slot"></div>
+
+<main>
+    <!-- Hero -->
+    <section class="es-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="es-badge es-badge-primary mb-3" style="margin-bottom: 16px; display: inline-flex;">
+                        <i class="fa-solid fa-bolt"></i> Comparador de preços #1 em Portugal
+                    </span>
+                    <h1 class="es-hero-title">Poupa até <mark>40%</mark> em eletrónica comparando as melhores lojas.</h1>
+                    <p class="es-hero-sub">Encontra o preço mais baixo em eletrodomésticos, informática, smartphones e gaming, tudo num só lugar.</p>
+
+                    <form class="es-hero-search" action="product.html" method="GET" role="search">
+                        <i class="fa-solid fa-magnifying-glass ms-3 text-muted"></i>
+                        <input type="text" name="query" placeholder="Pesquisa por produto, marca ou modelo…" aria-label="Pesquisar">
+                    </form>
+
+                    <div class="es-hero-stats">
+                        <div class="es-hero-stat">
+                            <span class="es-hero-stat-value">4</span>
+                            <span class="es-hero-stat-label">Lojas parceiras</span>
+                        </div>
+                        <div class="es-hero-stat">
+                            <span class="es-hero-stat-value">20.000+</span>
+                            <span class="es-hero-stat-label">Produtos comparados</span>
+                        </div>
+                        <div class="es-hero-stat">
+                            <span class="es-hero-stat-value">100%</span>
+                            <span class="es-hero-stat-label">Gratuito</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block text-center">
+                    <img id="heroProductImage"
+                         src="images/pctorre.png"
+                         alt="Produto em destaque na EletroSync"
+                         style="width: 100%; height: 340px; object-fit: contain; transition: opacity .4s ease; mix-blend-mode: multiply;"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tiras de lojas -->
+    <section class="es-stores-strip">
+        <div class="container">
+            <div class="es-stores-strip-grid">
+                <span class="es-stores-strip-title">Comparamos</span>
+                <span class="es-stores-strip-item es-badge-store-worten">Worten</span>
+                <span class="es-stores-strip-item es-badge-store-fnac">Fnac</span>
+                <span class="es-stores-strip-item es-badge-store-radiopopular">Rádio Popular</span>
+                <span class="es-stores-strip-item es-badge-store-pcdiga">PC Diga</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="es-section">
+        <div class="container">
+            <div class="es-section-title">
+                <div>
+                    <h2>Explora por categoria</h2>
+                    <p class="es-section-subtitle">Encontra exatamente o que procuras</p>
+                </div>
+                <a href="product.html" class="es-btn es-btn-outline">Ver todos os produtos <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="product.html?cat=eletrodomesticos" class="es-category-card">
+                        <span class="es-category-card-icon"><i class="fa-solid fa-blender"></i></span>
+                        <h3>Eletrodomésticos</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="product.html?cat=informatica" class="es-category-card">
+                        <span class="es-category-card-icon"><i class="fa-solid fa-laptop"></i></span>
+                        <h3>Informática</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="product.html?cat=smartphones" class="es-category-card">
+                        <span class="es-category-card-icon"><i class="fa-solid fa-mobile-screen"></i></span>
+                        <h3>Smartphones</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="product.html?cat=imagem" class="es-category-card">
+                        <span class="es-category-card-icon"><i class="fa-solid fa-tv"></i></span>
+                        <h3>Imagem e Som</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="product.html?cat=gaming" class="es-category-card">
+                        <span class="es-category-card-icon"><i class="fa-solid fa-gamepad"></i></span>
+                        <h3>Gaming</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="product.html?cat=outros" class="es-category-card">
+                        <span class="es-category-card-icon"><i class="fa-solid fa-box"></i></span>
+                        <h3>Outros</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="es-section" style="background: var(--es-gray-50);">
+        <div class="container">
+            <div class="es-section-title">
+                <div>
+                    <h2>Porquê o EletroSync?</h2>
+                    <p class="es-section-subtitle">Compra inteligente em 3 passos</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="es-feature">
+                        <div class="es-feature-icon"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+                        <div>
+                            <h4>Compara preços</h4>
+                            <p>Vê o preço do mesmo produto nas 4 maiores lojas de Portugal em segundos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="es-feature">
+                        <div class="es-feature-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div>
+                            <h4>Guarda favoritos</h4>
+                            <p>Cria uma lista de produtos para acompanhares a evolução dos preços.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="es-feature">
+                        <div class="es-feature-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div>
+                            <h4>Carrinho inteligente</h4>
+                            <p>Vê qual a loja que tem o carrinho todo mais barato, não só item a item.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="es-feature">
+                        <div class="es-feature-icon"><i class="fa-solid fa-euro-sign"></i></div>
+                        <div>
+                            <h4>100% gratuito</h4>
+                            <p>Sem anúncios intrusivos, sem taxas escondidas. A nossa receita vem das parcerias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="es-section">
+        <div class="container">
+            <div class="es-cta-banner">
+                <div>
+                    <h2>Pronto para poupar?</h2>
+                    <p>Começa já a comparar preços nas principais lojas portuguesas.</p>
+                </div>
+                <a href="product.html" class="es-btn es-btn-primary es-btn-lg">
+                    Explorar Produtos <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="es-footer-slot"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/ui-layout.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+// Hero com rotação automática: vai alternando entre fotos reais de produtos
+// populares do catálogo (vindos da Serper). Pré-carrega as imagens para evitar
+// flashes e faz um fade suave entre cada produto.
+(async function () {
+    const hero = document.getElementById('heroProductImage');
+    if (!hero) return;
+
+    const ROTATION_MS = 4000;   // troca a cada 4 segundos
+    const FADE_MS = 350;        // duração do fade
+
+    let products = [];
+
+    // 1ª tentativa: endpoint /hero-images que devolve produtos com PNG (fundo transparente).
+    // Se vier vazio (cache do /all ainda não populada ou sem PNG encontrado),
+    // não há fallback - mantemos a imagem inicial.
+    try {
+        const fetcher = window.fetchWithTimeout || fetch;
+        const res = await fetcher('/api/products/hero-images?count=5', {}, 10000);
+        if (res.ok) {
+            const data = await res.json();
+            products = (data.products || []).filter(p => p && p.image && /^https?:/i.test(p.image));
+        }
+    } catch (e) { /* silencioso - mantém imagem default */ }
+
+    if (products.length === 0) return;
+
+    // Pré-carrega imagens em paralelo e filtra as que falham (404/403/CORS).
+    // Só fica com produtos cuja imagem carrega de facto.
+    function preload(p) {
+        return new Promise(resolve => {
+            const img = new Image();
+            img.onload  = () => resolve(p);
+            img.onerror = () => resolve(null);
+            img.src = p.image;
+            // Timeout de 6s - se a imagem nem responde, descarta
+            setTimeout(() => resolve(null), 6000);
+        });
+    }
+
+    const validated = (await Promise.all(products.map(preload))).filter(Boolean);
+    if (validated.length === 0) return;
+    products = validated;
+
+    let index = 0;
+    function showProduct(p) {
+        hero.style.opacity = '0';
+        setTimeout(() => {
+            hero.src = p.image;
+            hero.alt = p.name;
+            hero.style.opacity = '1';
+        }, FADE_MS);
+    }
+
+    // Mostra o primeiro imediatamente
+    showProduct(products[0]);
+
+    // Roda os restantes
+    if (products.length > 1) {
+        setInterval(() => {
+            index = (index + 1) % products.length;
+            showProduct(products[index]);
+        }, ROTATION_MS);
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <title>EletroSync • Detalhes do Produto</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/design-system.css">
+
+    <style>
+        .breadcrumb-wrap {
+            background: var(--es-white);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--es-gray-200);
+            margin-bottom: 32px;
+        }
+        .breadcrumb { margin: 0; font-size: 0.875rem; }
+        .breadcrumb-item, .breadcrumb-item a { color: var(--es-text-muted); text-decoration: none; }
+        .breadcrumb-item.active { color: var(--es-dark); }
+        .breadcrumb-item a:hover { color: var(--es-primary); }
+
+        .product-gallery {
+            background: var(--es-white);
+            border: 1px solid var(--es-gray-200);
+            border-radius: var(--es-radius-lg);
+            padding: 32px;
+            aspect-ratio: 1 / 1;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+        .product-gallery img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .product-info h1 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin: 0 0 12px;
+            line-height: 1.25;
+        }
+
+        .rating-row {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 20px;
+            color: var(--es-text-muted);
+            font-size: 0.875rem;
+        }
+        .rating-row .stars { color: var(--es-primary); }
+
+        .price-hero {
+            display: flex; align-items: baseline; gap: 12px;
+            padding: 20px;
+            background: var(--es-primary-subtle);
+            border-radius: var(--es-radius-lg);
+            margin: 24px 0;
+        }
+        .price-hero-label { font-size: 0.75rem; color: #a07103; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .price-hero-value { font-family: var(--es-font-heading); font-size: 2.25rem; font-weight: 800; color: var(--es-dark); line-height: 1; }
+        .price-hero-currency { font-size: 1.5rem; font-weight: 700; color: var(--es-dark); }
+        .price-hero-savings { font-size: 0.875rem; color: var(--es-success); font-weight: 600; }
+
+        .actions-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+        .actions-row .es-btn { flex: 1; min-width: 200px; }
+        .actions-row .es-btn-icon { flex: 0 0 auto; min-width: auto; }
+
+        /* Comparison table */
+        .comparison {
+            background: var(--es-white);
+            border: 1px solid var(--es-gray-200);
+            border-radius: var(--es-radius-lg);
+            overflow: hidden;
+            margin-top: 48px;
+        }
+        .comparison-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--es-gray-200);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .comparison-header h3 { margin: 0; font-size: 1.125rem; }
+        .comparison-header .es-badge { margin-left: auto; }
+
+        .comparison table { width: 100%; margin: 0; }
+        .comparison thead th {
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+            color: var(--es-gray-600);
+            padding: 14px 24px;
+            background: var(--es-gray-50);
+            border-bottom: 1px solid var(--es-gray-200);
+            text-align: left;
+        }
+        .comparison tbody tr { border-bottom: 1px solid var(--es-gray-100); transition: background var(--es-transition); }
+        .comparison tbody tr:last-child { border-bottom: 0; }
+        .comparison tbody tr:hover { background: var(--es-gray-50); }
+        .comparison tbody td { padding: 16px 24px; vertical-align: middle; }
+        .comparison tbody tr.best-row { background: var(--es-success-bg) !important; }
+        .comparison tbody tr.best-row:hover { background: #bbf7d0 !important; }
+
+        .store-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .store-cell .store-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        .availability-ok { color: var(--es-success); font-size: 0.875rem; }
+        .availability-ok i { margin-right: 4px; }
+
+        .price-cell {
+            font-family: var(--es-font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--es-dark);
+        }
+
+        @media (max-width: 576px) {
+            .comparison thead { display: none; }
+            .comparison tbody tr { display: block; padding: 16px; }
+            .comparison tbody td { display: flex; justify-content: space-between; padding: 6px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="es-header-slot"></div>
+
+<div class="breadcrumb-wrap">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                <li class="breadcrumb-item"><a href="product.html">Produtos</a></li>
+                <li class="breadcrumb-item active" id="breadcrumbCat" aria-current="page"></li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="container mb-5">
+    <div class="row g-5">
+        <!-- Gallery -->
+        <div class="col-md-6 col-lg-5">
+            <div class="product-gallery">
+                <img id="mainImage" src="" alt="Produto">
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="col-md-6 col-lg-7">
+            <div class="product-info">
+                <h1 id="prodTitle"></h1>
+
+                <div class="rating-row">
+                    <span class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </span>
+                    <span class="fw-bold" id="prodRating"></span>
+                    <span>(com base em avaliações de utilizadores)</span>
+                </div>
+
+                <p class="text-muted" id="prodDesc">
+                    Compara preços deste produto nas lojas parceiras e compra onde for mais barato.
+                    Abaixo encontras todas as lojas que têm este produto, ordenadas pelo preço mais baixo.
+                </p>
+
+                <div id="specsContainer" class="mt-3 mb-4" style="display: none;">
+                    <h6 class="fw-bold mb-2">Principais Características:</h6>
+                    <ul id="prodSpecs" class="text-muted" style="font-size: 0.875rem; padding-left: 1.2rem;">
+                    </ul>
+                </div>
+
+                <div class="price-hero position-relative" id="priceHeroBlock">
+                    <span id="promoBadge" class="position-absolute top-0 end-0 mt-3 me-3 badge bg-danger fs-6" style="display: none;"></span>
+                    <div class="flex-grow-1">
+                        <div class="price-hero-label">Preço mais baixo</div>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <span class="price-hero-value" id="priceBest">-</span>
+                            <span class="price-hero-currency" id="priceCurrency">€</span>
+                            <span class="text-muted text-decoration-line-through ms-2" id="priceOld" style="font-size:1.25rem; display:none;"></span>
+                        </div>
+                        <div class="price-hero-savings" id="priceSavings"></div>
+                    </div>
+                </div>
+
+                <!-- Aviso quando nenhuma loja confirma o produto -->
+                <div id="noShopsWarning" class="alert alert-warning" style="display:none; border-radius:var(--es-radius-lg); border: 1px solid #f5c54a; background:#fff8e6;">
+                    <div class="d-flex gap-3 align-items-start">
+                        <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.5rem; color: #c87b00;"></i>
+                        <div>
+                            <h5 class="mb-1" style="font-size: 1rem;">Modelo não confirmado nas lojas parceiras</h5>
+                            <p class="text-muted small mb-0">
+                                Não conseguimos confirmar este modelo exato nas lojas portuguesas que comparamos
+                                (Worten, Fnac, Rádio Popular, PC Diga). Tenta pesquisar pelo modelo na loja de tua escolha.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-row">
+                    <button id="addToCartBtn" class="es-btn es-btn-primary es-btn-lg">
+                        <i class="fa-solid fa-cart-plus"></i> Adicionar ao Carrinho
+                    </button>
+                    <button id="favBtn" class="es-btn es-btn-outline es-btn-icon es-btn-lg" title="Adicionar aos Favoritos">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparação de lojas -->
+    <div class="comparison">
+        <div class="comparison-header">
+            <i class="fa-solid fa-scale-balanced" style="color: var(--es-primary);"></i>
+            <h3>Comparação de preços</h3>
+            <span class="es-badge es-badge-success"><i class="fa-solid fa-check"></i> Em stock</span>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loja</th>
+                        <th>Disponibilidade</th>
+                        <th>Preço</th>
+                        <th class="text-end">Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="shopsComparison"></tbody>
+            </table>
+        </div>
+        <div id="priceDisclaimer" class="px-4 py-3" style="background:#fff8e6; border-top: 1px solid #f5c54a; font-size: 0.875rem; color: #6b4f00; display: flex; gap: 10px; align-items: start;">
+            <i class="fa-solid fa-circle-info" style="margin-top: 3px; font-size: 1rem; color: #d97706;"></i>
+            <span>
+                <strong>Preços indicativos.</strong> Os preços são obtidos via Google Shopping
+                e podem ter uma <strong>diferença de ±5€</strong> em relação ao site da loja
+                (devido a atualizações em tempo real ou vendedores parceiros).
+                Ao clicar em <em>Ir à loja</em>, vais para a página oficial do produto onde
+                podes confirmar o preço atualizado antes de comprares.
+            </span>
+        </div>
+    </div>
+</main>
+
+<div id="es-footer-slot"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/ui-layout.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/single-product.js"></script>
+</body>
+</html>
